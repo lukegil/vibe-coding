@@ -140,6 +140,60 @@ body::after {
     paint-order: stroke fill;
 }
 
+/* Welcome page images */
+.welcome-images {
+    position: absolute;
+    bottom: 25%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.welcome-pigeon {
+    position: absolute;
+    left: 10%;
+    height: 500px;
+    width: auto;
+    transform: rotate(-5deg);
+    animation: gentleBob 4s ease-in-out infinite;
+}
+
+.welcome-uke {
+    position: absolute;
+    right: 10%;
+    height: 500px;
+    width: auto;
+    transform: rotate(5deg);
+    animation: gentleBob 4s ease-in-out infinite 2s;
+}
+
+@keyframes gentleBob {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+}
+
+.welcome-uke {
+    animation-name: gentleBobReverse;
+}
+
+@keyframes gentleBobReverse {
+    0%, 100% {
+        transform: translateY(0) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
 /* Sun - matching design_inspo.png position and style */
 .sun {
     position: absolute;
@@ -885,6 +939,20 @@ body::after {
     .project-layout {
         flex-direction: column;
         gap: 20px;
+    }
+
+    .welcome-pigeon {
+        left: 5%;
+        height: 300px;
+    }
+
+    .welcome-uke {
+        right: 5%;
+        height: 300px;
+    }
+
+    .welcome-images {
+        bottom: 20%;
     }
     
     .welcome-title {
