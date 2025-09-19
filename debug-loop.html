@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding Course Illustrations - Retro Beach Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Primary Colors - Retro Beach Palette */
+            --sunset-orange: #E67E22;
+            --burnt-sienna: #A0522D;
+            --warm-sand: #F4D03F;
+            --peach-glow: #FDBCB4;
+            
+            /* Secondary Colors */
+            --ocean-teal: #5F9EA0;
+            --sage-green: #87A96B;
+            --charcoal-brown: #3E2723;
+            --cream: #FFF8DC;
+            
+            /* Typography */
+            --headline-font: 'Bebas Neue', 'Impact', sans-serif;
+            --body-font: 'Work Sans', 'Helvetica', sans-serif;
+            
+            /* Borders & Shadows */
+            --border-width: 4px;
+            --shadow-offset: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--body-font);
+            min-height: 100vh;
+            background: linear-gradient(to bottom,
+                #E67E22 0%,
+                #EC8F3B 25%,
+                #F4A651 50%,
+                #F4D03F 75%,
+                #F4D03F 100%
+            );
+            padding: 2rem;
+            color: var(--charcoal-brown);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Section Cards - Retro Poster Style */
+        .illustration-section {
+            background: var(--cream);
+            border: var(--border-width) solid var(--charcoal-brown);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--charcoal-brown);
+            position: relative;
+            transform: rotate(-0.5deg);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .illustration-section:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .illustration-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(160, 82, 45, 0.03) 10px,
+                rgba(160, 82, 45, 0.03) 20px
+            );
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotate(-0.5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(-0.5deg);
+            }
+        }
+
+        h2 {
+            font-family: var(--headline-font);
+            color: var(--burnt-sienna);
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: var(--border-width) solid var(--charcoal-brown);
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Cycle Diagram Container */
+        .cycle-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Level Cards Grid */
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .level-card {
+            background: var(--peach-glow);
+            border: var(--border-width) solid var(--charcoal-brown);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--charcoal-brown);
+            position: relative;
+            overflow: visible;
+            transition: all 0.3s ease;
+            transform: rotate(0deg);
+        }
+
+        .level-card:nth-child(1) {
+            transform: rotate(-1deg);
+        }
+
+        .level-card:nth-child(2) {
+            transform: rotate(1deg);
+            background: var(--ocean-teal);
+        }
+
+        .level-card:nth-child(2) .level-title,
+        .level-card:nth-child(2) .level-steps li {
+            color: var(--cream);
+        }
+
+        .level-card:nth-child(3) {
+            transform: rotate(-0.5deg);
+            background: var(--sage-green);
+        }
+
+        .level-card:nth-child(3) .level-title,
+        .level-card:nth-child(3) .level-steps li {
+            color: var(--cream);
+        }
+
+        .level-card:hover {
+            transform: rotate(0deg) translateY(-5px);
+            box-shadow: 6px 6px 0px var(--charcoal-brown);
+        }
+
+        .level-number {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: var(--headline-font);
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--cream);
+            text-shadow: 3px 3px 0px var(--charcoal-brown);
+            z-index: 0;
+        }
+
+        .level-title {
+            font-family: var(--headline-font);
+            color: var(--charcoal-brown);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .level-steps {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .level-steps li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--charcoal-brown);
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        .level-steps li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--burnt-sienna);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Complexity Bar - Beach Sunset Style */
+        .complexity-bar {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .complexity-level {
+            flex: 1;
+            height: 12px;
+            background: var(--cream);
+            border: 2px solid var(--charcoal-brown);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .complexity-level.active {
+            background: var(--sunset-orange);
+            box-shadow: inset 0 0 0 2px var(--burnt-sienna);
+        }
+
+        /* Description text */
+        p {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--charcoal-brown);
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .levels-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .level-card {
+                transform: rotate(0deg) !important;
+            }
+            
+            .illustration-section {
+                transform: rotate(0deg);
+                animation: none;
+            }
+        }
+
+        /* SVG styles for consistent coloring */
+        .main-box {
+            fill: var(--ocean-teal);
+            stroke: var(--charcoal-brown);
+            stroke-width: 4;
+        }
+
+        .accent-box {
+            fill: var(--sunset-orange);
+            stroke: var(--charcoal-brown);
+            stroke-width: 4;
+        }
+
+        .error-box {
+            fill: var(--burnt-sienna);
+            stroke: var(--charcoal-brown);
+            stroke-width: 4;
+        }
+
+        .spec-box {
+            fill: var(--sage-green);
+            stroke: var(--charcoal-brown);
+            stroke-width: 4;
+        }
+
+        .agent-box {
+            fill: var(--peach-glow);
+            stroke: var(--charcoal-brown);
+            stroke-width: 4;
+        }
+
+        .arrow-path {
+            stroke: var(--charcoal-brown);
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .arrow-head {
+            fill: var(--charcoal-brown);
+        }
+
+        .box-text {
+            fill: var(--cream);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            text-anchor: middle;
+        }
+
+        .small-text {
+            font-size: 16px;
+        }
+
+        .dark-text {
+            fill: var(--charcoal-brown);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Concept: Iterative Cycle -->
+        <div class="illustration-section">
+            <h2>🏄 The Vibe Coding Wave</h2>
+            <div class="cycle-container">
+                <svg width="400" height="250" viewBox="0 0 400 250" style="max-width: 100%;">
+                    <!-- Prompt Box -->
+                    <rect x="50" y="75" width="100" height="100" rx="12" class="main-box" />
+                    <text x="100" y="130" class="box-text">PROMPT</text>
+                    
+                    <!-- Run Box -->
+                    <rect x="250" y="75" width="100" height="100" rx="12" class="accent-box" />
+                    <text x="300" y="130" class="box-text">RUN</text>
+                    
+                    <!-- Top Arrow (curved) -->
+                    <path d="M 150 100 Q 200 50, 250 100" class="arrow-path" />
+                    <polygon points="250,100 245,95 245,105" class="arrow-head" />
+                    
+                    <!-- Bottom Arrow (curved) -->
+                    <path d="M 250 150 Q 200 200, 150 150" class="arrow-path" />
+                    <polygon points="150,150 155,155 155,145" class="arrow-head" />
+                </svg>
+            </div>
+            <p>Ride the wave: Prompt the LLM, Run the code, repeat until you catch the perfect wave! 🌊</p>
+        </div>
+
+        <!-- Three Levels of Vibe Coding -->
+        <div class="illustration-section">
+            <h2>🌴 Three Levels of Beach Mastery</h2>
+            <div class="levels-container">
+                <!-- Level 1 Card -->
+                <div class="level-card">
+                    <div class="level-number">1</div>
+                    <h3 class="level-title">🏖️ Sandbox Mode</h3>
+                    
+                    <!-- Level 1 Diagram -->
+                    <svg width="100%" height="150" viewBox="0 0 300 150" style="margin: 1rem 0;">
+                        <!-- Prompt Box -->
+                        <rect x="30" y="40" width="80" height="60" rx="10" class="main-box" />
+                        <text x="70" y="75" class="box-text small-text">PROMPT</text>
+                        
+                        <!-- Run Box -->
+                        <rect x="190" y="40" width="80" height="60" rx="10" class="accent-box" />
+                        <text x="230" y="75" class="box-text small-text">RUN</text>
+                        
+                        <!-- Arrows -->
+                        <path d="M 110 55 Q 150 30, 190 55" class="arrow-path" />
+                        <polygon points="190,55 186,52 186,58" class="arrow-head" />
+                        
+                        <path d="M 190 85 Q 150 110, 110 85" class="arrow-path" />
+                        <polygon points="110,85 114,88 114,82" class="arrow-head" />
+                    </svg>
+                    
+                    <ul class="level-steps">
+                        <li>Describe your idea (e.g., "Make Tetris")</li>
+                        <li>Download and open the HTML file</li>
+                        <li>Notice something wrong? Tell the LLM!</li>
+                        <li>Re-download and test again</li>
+                    </ul>
+                    <div class="complexity-bar">
+                        <div class="complexity-level active"></div>
+                        <div class="complexity-level"></div>
+                        <div class="complexity-level"></div>
+                    </div>
+                </div>
+
+                <!-- Level 2 Card -->
+                <div class="level-card">
+                    <div class="level-number">2</div>
+                    <h3 class="level-title">🏄 Surf & Debug</h3>
+                    
+                    <!-- Level 2 Diagram - Loop -->
+                    <svg width="100%" height="200" viewBox="0 0 300 200" style="margin: 1rem 0;">
+                        <!-- Prompt (top left) -->
+                        <rect x="40" y="30" width="70" height="50" rx="10" class="main-box" />
+                        <text x="75" y="60" class="box-text small-text">PROMPT</text>
+                        
+                        <!-- Run (top right) -->
+                        <rect x="190" y="30" width="70" height="50" rx="10" class="accent-box" />
+                        <text x="225" y="60" class="box-text small-text">RUN</text>
+                        
+                        <!-- Prompt w/ Bug Report (bottom right) -->
+                        <rect x="175" y="120" width="85" height="60" rx="10" class="error-box" />
+                        <text x="217.5" y="145" class="box-text small-text">PROMPT +</text>
+                        <text x="217.5" y="165" class="box-text small-text">BUG FIX</text>
+                        
+                        <!-- Run (bottom left) -->
+                        <rect x="40" y="120" width="70" height="50" rx="10" class="accent-box" />
+                        <text x="75" y="150" class="box-text small-text">RUN</text>
+                        
+                        <!-- Arrow: Prompt to Run (top) -->
+                        <path d="M 110 55 Q 150 40, 190 55" class="arrow-path" />
+                        <polygon points="190,55 186,52 186,58" class="arrow-head" />
+                        
+                        <!-- Arrow: Run to Bug Report (right side, if error) -->
+                        <path d="M 225 80 Q 245 105, 225 120" class="arrow-path" stroke="#A0522D" />
+                        <polygon points="225,120 228,116 222,116" fill="#A0522D" />
+                        <text x="250" y="105" fill="#A0522D" font-size="12" font-weight="bold">WIPEOUT!</text>
+                        
+                        <!-- Arrow: Bug Report to Run (bottom) -->
+                        <path d="M 175 150 Q 142.5 165, 110 150" class="arrow-path" />
+                        <polygon points="110,150 114,153 114,147" class="arrow-head" />
+                        
+                        <!-- Arrow: Run back to Prompt (left side) -->
+                        <path d="M 75 120 Q 55 95, 75 80" class="arrow-path" />
+                        <polygon points="75,80 72,84 78,84" class="arrow-head" />
+                    </svg>
+                    
+                    <ul class="level-steps">
+                        <li>Create your initial program</li>
+                        <li>When something breaks, gather clues:</li>
+                        <li style="padding-left: 3rem;">• What triggered the error?</li>
+                        <li style="padding-left: 3rem;">• Screenshot the problem</li>
+                        <li style="padding-left: 3rem;">• Check browser console</li>
+                        <li>Share findings with the LLM to fix</li>
+                    </ul>
+                    <div class="complexity-bar">
+                        <div class="complexity-level active"></div>
+                        <div class="complexity-level active"></div>
+                        <div class="complexity-level"></div>
+                    </div>
+                </div>
+
+                <!-- Level 3 Card -->
+                <div class="level-card">
+                    <div class="level-number">3</div>
+                    <h3 class="level-title">🚀 Big Wave Pro</h3>
+                    
+                    <!-- Level 3 Diagram -->
+                    <svg width="100%" height="180" viewBox="0 0 300 180" style="margin: 1rem 0;">
+                        <!-- Prompt for Spec -->
+                        <rect x="20" y="60" width="80" height="60" rx="10" class="spec-box" />
+                        <text x="60" y="85" class="box-text small-text dark-text">PROMPT</text>
+                        <text x="60" y="105" class="box-text small-text dark-text">FOR SPEC</text>
+                        
+                        <!-- Prompt Agent -->
+                        <rect x="110" y="60" width="80" height="60" rx="10" class="agent-box" />
+                        <text x="150" y="85" class="box-text small-text dark-text">AGENT</text>
+                        <text x="150" y="105" class="box-text small-text dark-text">+ SPEC</text>
+                        
+                        <!-- Run -->
+                        <rect x="200" y="60" width="80" height="60" rx="10" class="accent-box" />
+                        <text x="240" y="95" class="box-text">RUN</text>
+                        
+                        <!-- Arrows -->
+                        <path d="M 100 90 L 110 90" class="arrow-path" />
+                        <polygon points="110,90 106,87 106,93" class="arrow-head" />
+                        
+                        <path d="M 190 90 L 200 90" class="arrow-path" />
+                        <polygon points="200,90 196,87 196,93" class="arrow-head" />
+                        
+                        <!-- Feedback loop -->
+                        <path d="M 240 120 Q 240 140, 220 140 L 80 140 Q 60 140, 60 120" class="arrow-path" stroke-dasharray="5,5" />
+                        <polygon points="60,120 63,124 57,124" class="arrow-head" />
+                    </svg>
+                    
+                    <ul class="level-steps">
+                        <li>Write detailed game description</li>
+                        <li>LLM reviews & asks questions</li>
+                        <li>Generate comprehensive spec</li>
+                        <li>Use coding agents (Cursor, Claude Code)</li>
+                        <li>Implement full application</li>
+                    </ul>
+                    <div class="complexity-bar">
+                        <div class="complexity-level active"></div>
+                        <div class="complexity-level active"></div>
+                        <div class="complexity-level active"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -589,6 +589,73 @@ body::after {
     color: var(--charcoal-brown);
 }
 
+/* Dive Deeper Widget Styles */
+.dive-deeper-widget {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--burnt-sienna);
+    text-align: center;
+}
+
+.dive-deeper-btn {
+    background: var(--ocean-teal);
+    color: var(--cream);
+    border: 3px solid var(--charcoal-brown);
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-family: var(--accent-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--charcoal-brown);
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.dive-deeper-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px var(--charcoal-brown);
+    background: var(--sage-green);
+}
+
+.dive-deeper-btn.copied {
+    background: var(--sage-green);
+    cursor: default;
+}
+
+.llm-links {
+    display: none;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.llm-links.show {
+    display: flex;
+}
+
+.llm-link {
+    background: var(--cream);
+    color: var(--charcoal-brown);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 2px solid var(--charcoal-brown);
+    border-radius: 8px;
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    box-shadow: 2px 2px 0px var(--charcoal-brown);
+}
+
+.llm-link:hover {
+    background: var(--peach-glow);
+    transform: translateY(-1px);
+    box-shadow: 3px 3px 0px var(--charcoal-brown);
+}
+
 @keyframes slideUp {
     from {
         transform: translateY(50px);

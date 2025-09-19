@@ -69,3 +69,31 @@ Playful micro-interactions (slight rotations, bounces)
 Voice & Tone
 Keep copy casual, friendly, and slightly humorous - like a chill friend at the beach. Use words like "vibes," "bruh," and other relaxed vernacular where appropriate.
 This style creates a nostalgic yet modern feel that's both professional and approachable, perfect for a webapp that wants to stand out with personality while maintaining usability.
+
+Interactive Components
+
+Dive Deeper Widget:
+Purpose: Encourages students to explore topics further with LLM assistance
+
+Visual Design:
+- Compact button with ocean-themed "dive" iconography (🤿 or 🌊)
+- Ocean Teal background with Charcoal Brown border
+- Rounded corners matching overall design (10-12px)
+- Drop shadow consistent with other interactive elements
+
+States:
+1. Default: "Dive Deeper 🤿" with Ocean Teal background
+2. Clicked: "Prompt Copied! ✓" with Sage Green background
+3. Shows LLM provider links (Gemini, ChatGPT, Claude) as small badges
+
+Behavior:
+- Click copies predefined prompt to clipboard
+- Transforms to show success state with provider links
+- Links open in new tabs
+- Auto-resets to default state after 3 seconds
+- Smooth transitions between states (300ms)
+
+Placement:
+- Positioned at bottom of modal content when additional exploration is beneficial
+- Maintains consistent spacing from other content
+- Responsive sizing that works across devices
