@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding Workshop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Global Sky Background -->
+    <div class="sky-background">
+        <div class="sun"></div>
+
+        <!-- Clouds with perspective scaling -->
+        <div class="clouds-container">
+            <!-- Layer 1: Large clouds (top) -->
+            <img src="cloud_2.png" class="cloud cloud-large cloud-1" alt="" />
+            <img src="cloud_3.png" class="cloud cloud-large cloud-2" alt="" />
+
+            <!-- Layer 2: Medium clouds (mid-sky) -->
+            <img src="cloud-1.png" class="cloud cloud-medium cloud-3" alt="" />
+            <img src="cloud_2.png" class="cloud cloud-medium cloud-4" alt="" />
+            <img src="cloud_3.png" class="cloud cloud-medium cloud-5" alt="" />
+
+            <!-- Layer 3: Small clouds (lower-sky) -->
+            <img src="cloud-1.png" class="cloud cloud-small cloud-6" alt="" />
+            <img src="cloud_2.png" class="cloud cloud-small cloud-7" alt="" />
+            <img src="cloud_3.png" class="cloud cloud-small cloud-8" alt="" />
+            <img src="cloud-1.png" class="cloud cloud-small cloud-9" alt="" />
+
+            <!-- Layer 4: Tiny clouds (horizon) -->
+            <img src="cloud-1.png" class="cloud cloud-tiny cloud-10" alt="" />
+            <img src="cloud_2.png" class="cloud cloud-tiny cloud-11" alt="" />
+            <img src="cloud-1.png" class="cloud cloud-tiny cloud-12" alt="" />
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Page -->
+        <div class="page active" id="welcome-page">
+            <div class="content">
+                <h1 class="vibes-title">VIBES</h1>
+            </div>
+        </div>
+
+        <!-- Intro Page -->
+        <div class="page" id="intro-page">
+            <div class="content">
+                <div class="hero-text">
+                    <h2>Catch the Coding Wave!</h2>
+                    <p class="lorem-hero">
+                        When we write software, it's the same as the old "make a peanut butter sandwich" task from elementary school. You need to be *super* specific – if there's a stray colon or parentheses, the program breaks. BUT! The languages we program in are already high-level abstractions. What we're doing is just describing how things should work or look. The abstractions allow us to do this more easily, but with them we lose some control. Working with an LLM allows you to program at a super high-level. You may have a bit less control, but can obviously do more easily and with less stringent rules.
+                    </p>
+                    <p class="lorem-hero">
+                        Enough talking, let's build!
+                    </p>
+                </div>
+                <div class="mindset-box">
+                    <h3>Mindset:</h3>
+                    <p>Focus on making the idea in your head real. Don't get bogged down with the details of how the code works. (You can! And it's neat! But that's sort of a different goal).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Page 1 -->
+        <div class="page" id="project1-page">
+            <div class="content project-layout">
+                <!-- Left Side Container -->
+                <div class="left-container">
+                    <!-- Top Pane: Key Tasks -->
+                    <div class="key-ideas-pane">
+                        <h2>Key Tasks</h2>
+                        <ul class="ideas-list">
+                            <li>Prompt an LLM to output code.</li>
+                            <li>Add that code to a text editor.</li>
+                            <li>Run that code</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bottom Pane: Interactive Widgets -->
+                    <div class="widgets-pane">
+                        <div class="widget-card" onclick="openModal('widget1')">
+                            <div class="widget-icon">💻</div>
+                            <div class="widget-title">Languages You'll Encounter</div>
+                        </div>
+                        <div class="widget-card" onclick="openModal('widget2')">
+                            <div class="widget-icon">🛡️</div>
+                            <div class="widget-title">It's hard to break things</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Task Pane -->
+                <div class="task-pane">
+                    <h2>Create and Build a Simple Game</h2>
+                    <div class="task-content">
+                        <p><strong>Goal:</strong> Create a simple game from the past.</p>
+                        <p>It can be tetris, moonlander, breakout... whatever! The key is to get comfortable asking an LLM to output code and then running it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Page 2 -->
+        <div class="page" id="project2-page">
+            <div class="content project-layout">
+                <!-- Left Side Container -->
+                <div class="left-container">
+                    <!-- Top Pane: Key Ideas -->
+                    <div class="key-ideas-pane">
+                        <h2>Key Tasks</h2>
+                        <ul class="ideas-list">
+                            <li>Build more complex prompts</li>
+                            <li>Use the Debug / Development loop</li>
+                            <li>Run more complex programs</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bottom Pane: Interactive Widgets -->
+                    <div class="widgets-pane">
+                        <div class="widget-card" onclick="openModal('widget5')">
+                            <div class="widget-icon">💡</div>
+                            <div class="widget-title">Effective Prompting</div>
+                        </div>
+                        <div class="widget-card" onclick="openModal('widget6')">
+                            <div class="widget-icon">🔄</div>
+                            <div class="widget-title">Debug / Development Loop</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Task Pane -->
+                <div class="task-pane">
+                    <h2>Create and Build a Custom Game or Simple App</h2>
+                    <div class="task-content">
+                        <p><strong>Goal:</strong> Create a custom game or app you come up with</p>
+                        <p>Create a more complicated game / world / app. This doesn't need to be a really "rule heavy" game. It can just be moving around an environment with no real aim. The goal is to describe the look and feel of what you want. It can help to ask the llm to write a spec based on what you're describing, or ask it to prompt you with clarifying questions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" onclick="previousPage()">← Previous</button>
+            <div class="page-indicators">
+                <span class="indicator active" data-page="0"></span>
+                <span class="indicator" data-page="1"></span>
+                <span class="indicator" data-page="2"></span>
+                <span class="indicator" data-page="3"></span>
+            </div>
+            <button class="nav-btn" id="next-btn" onclick="nextPage()">Next →</button>
+        </div>
+    </div>
+
+    <!-- Modal Component -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Modal Title</h3>
+            <div id="modal-body">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
